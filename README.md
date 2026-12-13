@@ -1,6 +1,51 @@
-# SIAP BSANP · SIAP Terpadu V7.1
+# SIAP Terpadu V8
 
-**[Unduh SIAP_Terpadu_V7.1.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V7.1.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V7.1.tar.gz)
+**[Unduh SIAP_Terpadu_V8.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V8.tar.gz)** · [V7.1](./SIAP_Terpadu_V7.1.tar.gz) · [V7](./SIAP_Terpadu_V7.tar.gz) · [V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
+
+SHA-256 V8 `73b75c437ffe45e527e619888e7caf995a145302a5037618df3ac61979263d77`
+
+Satu paket pembaruan untuk server Linux dengan systemd yang sudah menjalankan SIAP NIA v6 yang kompatibel. Cukup gunakan V8. Tidak perlu memasang V7, V7.1 dan V7.2 satu per satu. Server kosong tetap memerlukan aplikasi dasar, layanan dan database.
+
+| Versi | Fitur yang disertakan |
+| --- | --- |
+| V7 | Login sekolah dengan NPSN berhuruf, sinkronisasi asesor pengganti, manajemen akun provinsi, reset massal, salin dan unduh CSV. |
+| V7.1 | BAN-P dapat memilih kewajiban ganti sandi saat reset satu akun, baik acak maupun manual. Kotak awalnya kosong. |
+| V7.2 | Sekolah dan kedua asesor dapat menyimpan draf, mengunduh berita acara A4 berlogo BSANP, mengunggah PDF bertanda tangan dan mengunduh hasilnya. |
+
+## Pemasangan di server lain
+
+Unduh arsip ke folder baru di luar aplikasi. Jalankan sebagai root dari folder unduhan. Sesuaikan `app` dan `unit` dengan server tujuan.
+
+```bash
+tar -xzf SIAP_Terpadu_V8.tar.gz && cd SIAP_Terpadu_V8
+app=/opt/siap-kanpf/app
+unit=siap-kanpf
+hostname
+systemctl show "$unit" -p ActiveState -p WorkingDirectory
+sha256sum -c SHA256SUMS && python3 siap.py "$app" "$unit"
+```
+
+Lanjut hanya jika simulasi berhasil, aplikasi dan layanan benar, cadangan database dapat dipulihkan, dan pekerjaan pengguna sudah disimpan. Untuk V7 atau V7.1 standar, perubahan meliputi `server.py`, `assignment_sync.py`, `dist/index.html` dan `dist/portal.js`. Jika V7.2 sudah lengkap dan folder data tersedia, kode aplikasi sama dengan V8 sehingga tidak ada perubahan atau restart. Jika versi berbeda, hentikan pemasangan.
+
+Di sesi yang sama saat layanan sepi, jalankan perintah berikut dan ketik `PASANG` jika diminta.
+
+```bash
+python3 siap.py "$app" "$unit" --pasang && systemctl is-active "$unit"
+```
+
+Catat lokasi cadangan kode dan folder berita acara. Aktivasi memakai mode tanpa migrasi untuk restart ini. Jangan restart manual. Jika gagal, periksa pesan pemasang dan status layanan. Setelah aktif, tekan Ctrl+F5 dan periksa menu Berita Acara dari akun sekolah atau asesor yang ditugaskan. Buka `Demo_Berita_Acara.html` di laptop untuk simulasi tanpa mengirim dokumen ke server.
+
+## Berita Acara Visitasi
+
+Di menu Berita Acara, sekolah dan kedua asesor pada penugasan yang sama berbagi satu draf dan satu PDF terakhir. Periksa identitas dan NIA sebelum mencetak. Lengkapi nomor resmi, tanggal, alamat, metode, nama kepala serta NIP jika ada. Klik Simpan draf untuk melanjutkan nanti. Unduh PDF menyimpan formulir yang lengkap sebelum pencetakan awal. Kolom hasil dan catatan dapat dikosongkan untuk diisi dengan tangan.
+
+Cetak A4. Setelah ditandatangani kedua asesor dan kepala, pindai menjadi satu PDF maksimal 5 MB, pilih berkas, klik Unggah PDF. Buka Unduh hasil unggahan untuk memeriksa dokumen. Tidak ada verifikasi tanda tangan digital. Ganti PDF menimpa hasil sebelumnya setelah konfirmasi. Simpan salinan lama dahulu. Jika rekan sudah menyimpan, muat ulang sebelum melanjutkan. Saat pasangan NIA berubah, dokumen lama dipisahkan. Gunakan hanya untuk satu siklus visitasi per kombinasi NPSN dan pasangan NIA.
+
+## Catatan pengelola
+
+Pemasang membuat direktori privat /var/lib/siap-ba-… berdasarkan lokasi aplikasi. Catat lokasi yang dicetak dan cadangkan terpisah dari database. Jangan letakkan di dist. Gunakan satu server Linux dengan penyimpanan persisten dan pengguna layanan tetap. Jika ada pembatasan systemd atau proxy, pastikan layanan dapat menulis ke folder tersebut dan batas badan permintaan setidaknya 8 MB. Berkas disimpan lokal tanpa enkripsi aplikasi. PDF diperiksa ukuran dan format dasarnya, bukan keaslian tanda tangan. Akun BAN-P tidak diberi akses baru. Tidak ada migrasi tabel.
+
+
 
 ## V7.1 — Reset satu akun oleh BAN-P
 
@@ -12,48 +57,9 @@ Di **Manajemen Akun** provinsi, pilih satu sekolah atau asesor yang menjadi kewe
 
 V7.1 tetap mencakup perbaikan login NPSN berhuruf dari V7. Setelah aktivasi, tekan Ctrl+F5 sebelum membuka formulir.
 
-[Arsip V7](./SIAP_Terpadu_V7.tar.gz) · [Arsip V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
-
-Untuk server Linux dengan systemd yang sudah menjalankan **SIAP NIA v6**, gunakan paket gabungan di atas. Arsip `SIAP_7_NIA_v6.tar.gz` berisi versi sebelumnya. Server kosong memerlukan aplikasi dasar, database dan layanan yang sudah dikonfigurasi.
-
-Baca `README.md` di dalam arsip dan jalankan simulasi sebelum pemasangan. Pastikan cadangan database dapat dipulihkan. Pembaruan kode Python akan memulai ulang layanan SIAP.
-
-SHA-256 paket V7.1
-
-`d175a4b5f3c186ac0bd831860b90b0441dcef66762172606cde4005b9c652e50`
-
 ## Perbaikan login sekolah dengan NPSN berhuruf
 
 Login sekolah menerima huruf besar atau kecil pada NPSN. Sandi tetap dibedakan berdasarkan huruf besar dan kecil. Jika dua akun sekolah cocok, login ditolak agar admin dapat memeriksa duplikasi. Jangan reset sandi lagi hanya karena penulisan NPSN.
-
-Dari V7 standar, simulasi mencantumkan `assignment_sync.py`, `dist/portal.js` dan `dist/index.html`. Versi sebelumnya mungkin memerlukan berkas tambahan. Hentikan jika versi atau layanan tidak sesuai.
-
-### Pemasangan di server lain
-
-Ekstrak arsip ke folder baru di luar aplikasi.
-
-```bash
-tar -xzf SIAP_Terpadu_V7.1.tar.gz
-cd SIAP_Terpadu_V7.1
-```
-
- Di folder hasil ekstraksi yang berisi `siap.py`, jalankan perintah berikut sebagai root. Ganti lokasi dan nama unit sesuai server tujuan.
-
-```bash
-app=/opt/siap-kanpf/app
-unit=siap-kanpf
-hostname
-systemctl show "$unit" -p WorkingDirectory -p ActiveState
-sha256sum -c SHA256SUMS && python3 siap.py "$app" "$unit"
-```
-
-Pastikan simulasi lolos, layanan dan folder sesuai, isian pengguna tersimpan, dan cadangan database tersedia. Jalankan saat sepi di sesi yang sama.
-
-```bash
-python3 siap.py "$app" "$unit" --pasang && systemctl is-active "$unit"
-```
-
-Ketik `PASANG` jika diminta. Catat lokasi cadangan kode. Aktivasi menggunakan mode tanpa migrasi untuk restart ini. Jangan restart manual. Jika gagal, periksa status layanan dan pesan pemasang. Setelah aktif, pilih Sekolah dan gunakan sandi terakhir. Login normal dapat mencatat sesi dan waktu masuk.
 
 ## V4 · Penugasan dan manajemen akun
 
