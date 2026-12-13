@@ -1,4 +1,41 @@
-# SIAP Terpadu V8
+# SIAP Terpadu V9
+
+**[Unduh SIAP_Terpadu_V9.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V9.tar.gz)**
+
+Gunakan satu paket ini untuk memperbarui SIAP V8 sampai V8.4 yang kompatibel pada Linux dengan systemd. Jalankan simulasi terlebih dahulu. Panduan lengkap tersedia dalam README.md di dalam paket.
+
+| Versi | Pembaruan |
+| --- | --- |
+| V8.1 | Monitoring sekolah, asesor dan penugasan |
+| V8.2 | Hasil penilaian per butir dan rekap skor |
+| V8.3 | Peta sebaran nasional dan provinsi |
+| V8.4 | Rekap Kontrol Sasaran Uji Coba dengan judul kolom Bentuk Pendidikan |
+| V9 | Unduh PDF dari pratinjau tanpa menyimpan draf, pemeriksaan penyimpanan Berita Acara dan aktivasi tanpa migrasi |
+
+**Database dan isian pengguna** — Pemasang V9 tidak membuka atau memigrasi database. Saat aplikasi digunakan, tindakan seperti menyimpan isian dan menetapkan sasaran tetap menulis data. Cadangkan database, unggahan, folder Berita Acara dan kode sebelum pemasangan. Pemasang hanya mencadangkan kode yang diganti.
+
+SHA-256 V9 `53e9f41dd432db24ebb38db459f6a3f8c65b76f80466107c02a61b4cd609d0eb`
+
+## Simulasi V9
+
+Sesuaikan lokasi aplikasi dan nama layanan. Jalankan dari folder unduhan pada server tujuan.
+
+```bash
+kerja=$(mktemp -d) &&
+tar -xzf SIAP_Terpadu_V9.tar.gz -C "$kerja" &&
+cd "$kerja/SIAP_Terpadu_V9" &&
+sha256sum -c SHA256SUMS &&
+sudo python3 siap.py /opt/siap-kanpf/app siap-kanpf
+```
+
+Jika simulasi berhasil, ikuti panduan pemasangan V9 di dalam paket saat pengguna sudah menyimpan pekerjaan. Layanan SIAP dapat dimulai ulang. Jika versi berbeda, berhenti dan periksa aplikasi tujuan.
+
+---
+
+<details>
+<summary>Arsip unduhan dan petunjuk lama untuk V8 dan versi sebelumnya</summary>
+
+## SIAP Terpadu V8
 
 **[Unduh SIAP_Terpadu_V8.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V8.tar.gz)** · [V7.1](./SIAP_Terpadu_V7.1.tar.gz) · [V7](./SIAP_Terpadu_V7.tar.gz) · [V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
 
@@ -84,3 +121,4 @@ Pemasangan tidak mengganti database, mereset sandi, atau menghapus isian sekolah
 - **Reset sandi** memperbarui sandi dan mengakhiri sesi aktif akun terpilih. Jawaban, penilaian dan bukti tetap utuh.
 - **Penggantian asesor** memerlukan konfirmasi terpisah untuk mengarsipkan pekerjaan individu asesor lama. Isian sekolah dan pekerjaan asesor pasangannya tetap utuh. Sistem memblokir penggantian jika sudah ada draf atau nilai kelompok, finalisasi, keputusan, atau data integrasi bersama.
 
+</details>
