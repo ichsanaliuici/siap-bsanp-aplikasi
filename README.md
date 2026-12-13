@@ -1,14 +1,18 @@
-# SIAP BSANP · Ringkasan pembaruan V4 + V5
+# SIAP BSANP · SIAP Terpadu V7
 
-**[Unduh SIAP_Terpadu_V4_V5.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V4_V5.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V4_V5.tar.gz)
+**[Unduh SIAP_Terpadu_V7.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V7.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V7.tar.gz)
+
+V7 mengemas ulang V4 + V5 dengan perbaikan login NPSN berhuruf. Jika perbaikan ini sudah terpasang dan seluruh kode cocok, pemasang tidak mengubah berkas atau memulai ulang layanan.
+
+[Arsip V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
 
 Untuk server Linux dengan systemd yang sudah menjalankan **SIAP NIA v6**, gunakan paket gabungan di atas. Arsip `SIAP_7_NIA_v6.tar.gz` berisi versi sebelumnya. Server kosong memerlukan aplikasi dasar, database dan layanan yang sudah dikonfigurasi.
 
 Baca `README.md` di dalam arsip dan jalankan simulasi sebelum pemasangan. Pastikan cadangan database dapat dipulihkan. Pembaruan kode Python akan memulai ulang layanan SIAP.
 
-SHA-256 paket V4 + V5
+SHA-256 paket V7
 
-`a1441c7d49ad7e27d1de644d013c74b2897b3b965330ed59160a3307a8fb902d`
+`2b0967094d97e1cd3e6bb427a3df10e039e61a50ade4bb914aff35a14af3ce9d`
 
 ## Perbaikan login sekolah dengan NPSN berhuruf
 
@@ -18,7 +22,14 @@ Untuk SIAP V4 + V5 standar, simulasi seharusnya hanya mencantumkan `server.py`. 
 
 ### Pemasangan di server lain
 
-Ekstrak arsip ke folder baru di luar aplikasi. Di folder hasil ekstraksi yang berisi `siap.py`, jalankan perintah berikut sebagai root. Ganti lokasi dan nama unit sesuai server tujuan.
+Ekstrak arsip ke folder baru di luar aplikasi.
+
+```bash
+tar -xzf SIAP_Terpadu_V7.tar.gz
+cd SIAP_Terpadu_V7
+```
+
+ Di folder hasil ekstraksi yang berisi `siap.py`, jalankan perintah berikut sebagai root. Ganti lokasi dan nama unit sesuai server tujuan.
 
 ```bash
 app=/opt/siap-kanpf/app
