@@ -1,6 +1,14 @@
 # SIAP BSANP · Ringkasan pembaruan V4 + V5
 
-Pembaruan ini ditujukan untuk server yang sudah menjalankan SIAP NIA v6. Arsip `SIAP_7_NIA_v6.tar.gz` di repositori ini berisi versi sebelumnya. Paket V4 + V5 dan panduan pemasangannya tidak dipublikasikan di sini.
+**[Unduh SIAP_Terpadu_V4_V5.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/4b7e7ec4225ab9cd24535ffcbfbe9ff10cdf4699/SIAP_Terpadu_V4_V5.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V4_V5.tar.gz)
+
+Untuk server Linux dengan systemd yang sudah menjalankan **SIAP NIA v6**, gunakan paket gabungan di atas. Arsip `SIAP_7_NIA_v6.tar.gz` berisi versi sebelumnya. Server kosong memerlukan aplikasi dasar, database dan layanan yang sudah dikonfigurasi.
+
+Baca `README.md` di dalam arsip dan jalankan simulasi sebelum pemasangan. Pastikan cadangan database dapat dipulihkan. Pembaruan kode Python akan memulai ulang layanan SIAP.
+
+SHA-256 paket V4 + V5
+
+`ec8616e4ba8b5736486dafcb3e10492b01870681c56b40ac949c386a5cbbfcc1`
 
 ## V4 · Penugasan dan manajemen akun
 
@@ -22,3 +30,4 @@ Pemasangan tidak mengganti database, mereset sandi, atau menghapus isian sekolah
 
 - **Reset sandi** memperbarui sandi dan mengakhiri sesi aktif akun terpilih. Jawaban, penilaian dan bukti tetap utuh.
 - **Penggantian asesor** memerlukan konfirmasi terpisah untuk mengarsipkan pekerjaan individu asesor lama. Isian sekolah dan pekerjaan asesor pasangannya tetap utuh. Sistem memblokir penggantian jika sudah ada draf atau nilai kelompok, finalisasi, keputusan, atau data integrasi bersama.
+
