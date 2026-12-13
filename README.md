@@ -1,32 +1,40 @@
-# SIAP BSANP · SIAP Terpadu V7
+# SIAP BSANP · SIAP Terpadu V7.1
 
-**[Unduh SIAP_Terpadu_V7.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V7.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V7.tar.gz)
+**[Unduh SIAP_Terpadu_V7.1.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V7.1.tar.gz)** · [Lihat berkas di GitHub](./SIAP_Terpadu_V7.1.tar.gz)
 
-V7 mengemas ulang V4 + V5 dengan perbaikan login NPSN berhuruf. Jika perbaikan ini sudah terpasang dan seluruh kode cocok, pemasang tidak mengubah berkas atau memulai ulang layanan.
+## V7.1 — Reset satu akun oleh BAN-P
 
-[Arsip V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
+Di **Manajemen Akun** provinsi, pilih satu sekolah atau asesor yang menjadi kewenangan BAN-P. Buka **Ubah Password**, lalu pilih **Password acak unik** atau **Buat password baru**. Konfirmasi dengan password BAN-P Anda.
+
+- **Wajib ganti saat login berikutnya** awalnya kosong. Pengguna dapat langsung masuk dengan sandi hasil reset.
+- Jika dicentang, pengguna harus membuat sandi baru saat masuk berikutnya. Pilihan tetap sama ketika berpindah metode.
+- Admin pusat dan reset massal tetap mengikuti aturan sebelumnya. Sandi dan status akun lama tidak berubah saat paket dipasang. Pilihan baru berlaku saat reset dilakukan.
+
+V7.1 tetap mencakup perbaikan login NPSN berhuruf dari V7. Setelah aktivasi, tekan Ctrl+F5 sebelum membuka formulir.
+
+[Arsip V7](./SIAP_Terpadu_V7.tar.gz) · [Arsip V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
 
 Untuk server Linux dengan systemd yang sudah menjalankan **SIAP NIA v6**, gunakan paket gabungan di atas. Arsip `SIAP_7_NIA_v6.tar.gz` berisi versi sebelumnya. Server kosong memerlukan aplikasi dasar, database dan layanan yang sudah dikonfigurasi.
 
 Baca `README.md` di dalam arsip dan jalankan simulasi sebelum pemasangan. Pastikan cadangan database dapat dipulihkan. Pembaruan kode Python akan memulai ulang layanan SIAP.
 
-SHA-256 paket V7
+SHA-256 paket V7.1
 
-`2b0967094d97e1cd3e6bb427a3df10e039e61a50ade4bb914aff35a14af3ce9d`
+`d175a4b5f3c186ac0bd831860b90b0441dcef66762172606cde4005b9c652e50`
 
 ## Perbaikan login sekolah dengan NPSN berhuruf
 
 Login sekolah menerima huruf besar atau kecil pada NPSN. Sandi tetap dibedakan berdasarkan huruf besar dan kecil. Jika dua akun sekolah cocok, login ditolak agar admin dapat memeriksa duplikasi. Jangan reset sandi lagi hanya karena penulisan NPSN.
 
-Untuk SIAP V4 + V5 standar, simulasi seharusnya hanya mencantumkan `server.py`. Versi sebelumnya dapat menerima fitur lain dalam paket ini. Jika kode berbeda atau layanan salah, hentikan pemasangan. Jangan menimpa berkas secara manual.
+Dari V7 standar, simulasi mencantumkan `assignment_sync.py`, `dist/portal.js` dan `dist/index.html`. Versi sebelumnya mungkin memerlukan berkas tambahan. Hentikan jika versi atau layanan tidak sesuai.
 
 ### Pemasangan di server lain
 
 Ekstrak arsip ke folder baru di luar aplikasi.
 
 ```bash
-tar -xzf SIAP_Terpadu_V7.tar.gz
-cd SIAP_Terpadu_V7
+tar -xzf SIAP_Terpadu_V7.1.tar.gz
+cd SIAP_Terpadu_V7.1
 ```
 
  Di folder hasil ekstraksi yang berisi `siap.py`, jalankan perintah berikut sebagai root. Ganti lokasi dan nama unit sesuai server tujuan.
