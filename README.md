@@ -2,7 +2,9 @@
 
 **[Unduh SIAP_Terpadu_V8.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V8.tar.gz)** · [V7.1](./SIAP_Terpadu_V7.1.tar.gz) · [V7](./SIAP_Terpadu_V7.tar.gz) · [V4 + V5](./SIAP_Terpadu_V4_V5.tar.gz)
 
-SHA-256 V8 `73b75c437ffe45e527e619888e7caf995a145302a5037618df3ac61979263d77`
+SHA-256 V8 `0f0403e3637740aa98720e9d80f3d27778638527efae40485522eeb83c426853`
+
+**Koreksi kop V8** — BSANP adalah Badan Standar dan Akreditasi Nasional Pendidikan. Kop hanya memuat logo dan nama badan. Setelah pemasangan tekan Ctrl+F5 dan unduh ulang formulir. PDF lama dan unggahan bertanda tangan tetap seperti semula.
 
 Satu paket pembaruan untuk server Linux dengan systemd yang sudah menjalankan SIAP NIA v6 yang kompatibel. Cukup gunakan V8. Tidak perlu memasang V7, V7.1 dan V7.2 satu per satu. Server kosong tetap memerlukan aplikasi dasar, layanan dan database.
 
@@ -25,7 +27,7 @@ systemctl show "$unit" -p ActiveState -p WorkingDirectory
 sha256sum -c SHA256SUMS && python3 siap.py "$app" "$unit"
 ```
 
-Lanjut hanya jika simulasi berhasil, aplikasi dan layanan benar, cadangan database dapat dipulihkan, dan pekerjaan pengguna sudah disimpan. Untuk V7 atau V7.1 standar, perubahan meliputi `server.py`, `assignment_sync.py`, `dist/index.html` dan `dist/portal.js`. Jika V7.2 sudah lengkap dan folder data tersedia, kode aplikasi sama dengan V8 sehingga tidak ada perubahan atau restart. Jika versi berbeda, hentikan pemasangan.
+Lanjut hanya jika simulasi berhasil, aplikasi dan layanan benar, cadangan database dapat dipulihkan, dan pekerjaan pengguna sudah disimpan. Untuk V7 atau V7.1 standar, perubahan meliputi `server.py`, `assignment_sync.py`, `dist/index.html` dan `dist/portal.js`. Dari V7.2 atau V8 sebelum koreksi kop, hanya `dist/portal.js` dan `dist/index.html` yang berubah tanpa restart. Jika versi berbeda, hentikan pemasangan.
 
 Di sesi yang sama saat layanan sepi, jalankan perintah berikut dan ketik `PASANG` jika diminta.
 
