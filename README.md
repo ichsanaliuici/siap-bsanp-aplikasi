@@ -11,6 +11,8 @@ Pembaruan kumulatif untuk instalasi V8 dan V9 yang dikenali pemasang.
 - Penulisan provinsi diseragamkan. Sekolah dapat memilih provinsi sesuai ketentuan profil.
 - PDF Berita Acara dapat diunduh tanpa menyimpan draf.
 
+**V10 tanpa peta** — Sasaran Akreditasi kini menampilkan Rekap per Provinsi. Monitoring, Sebaran Wilayah dan Sasaran Uji Coba tetap menyediakan tabel atau grafik. Aplikasi tidak lagi mengambil batas wilayah eksternal. Versi V10 sebelumnya dapat diperbarui setelah simulasi berhasil. Tekan Ctrl+F5 setelah pemasangan.
+
 ## Penomoran Berita Acara
 
 **Nomor Berita Acara otomatis** · Contoh `001/BA-VIS/BSANP/XII/2026`.
@@ -23,7 +25,7 @@ Pembaruan kumulatif untuk instalasi V8 dan V9 yang dikenali pemasang.
 
 ## Pemeriksaan sebelum pemasangan
 
-SHA-256 arsip `d2d55b2c1789b88c90ab020c426ab5571cdcb9ff81be99ac5256b8f9e56b12de`
+SHA-256 arsip `ac3ccb6b157546ea29f3b0407b6111c32b473a03c3f49cfd428b90b649052821`
 
 Jalankan dari folder unduhan di server Linux. Sesuaikan direktori aplikasi dan nama layanan dengan server tujuan.
 
