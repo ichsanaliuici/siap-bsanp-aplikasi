@@ -1,3 +1,37 @@
+# SIAP Terpadu V10
+
+**[Unduh SIAP_Terpadu_V10.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V10.tar.gz)**
+
+Pembaruan kumulatif untuk instalasi V8 dan V9 yang dikenali pemasang.
+
+- Asesor 1 dan 2 dapat merevisi skor dan narasi masing-masing setelah **Simpan dan Selesai** hingga finalisasi kelompok. Tinjau kembali nilai kelompok karena nilainya tidak ikut berubah otomatis.
+- Sekolah dapat merevisi evaluasi yang telah dikirim selama izin revisi dari admin atau BAN-P masih berlaku.
+- Monitoring dan Sebaran Wilayah hanya menghitung sasaran uji coba terpilih, termasuk sekolah tanpa asesor. Grafik batang menggantikan peta.
+- **Lihat Per Butir** menampilkan skor sekolah dan kedua asesor, narasi, bukti, serta catatan. Akses BAN-P mengikuti wilayahnya.
+- Penulisan provinsi diseragamkan. Sekolah dapat memilih provinsi sesuai ketentuan profil.
+- PDF Berita Acara dapat diunduh tanpa menyimpan draf.
+
+## Pemeriksaan sebelum pemasangan
+
+SHA-256 arsip `cc26692192fc91b0f59e3bef66ac7d1e830b9d77495cad36d130d83e69d892c9`
+
+Jalankan dari folder unduhan di server Linux. Sesuaikan direktori aplikasi dan nama layanan dengan server tujuan.
+
+```bash
+kerja=$(mktemp -d) &&
+tar -xzf SIAP_Terpadu_V10.tar.gz -C "$kerja" &&
+cd "$kerja/SIAP_Terpadu_V10" &&
+sha256sum -c SHA256SUMS &&
+sudo python3 siap.py /opt/siap-kanpf/app siap-kanpf
+```
+
+Untuk instalasi di /opt/instrumen-sd-mi gunakan `sudo python3 siap.py /opt/instrumen-sd-mi instrumen-sd-mi` pada langkah simulasi.
+
+**Berhenti jika simulasi gagal.** Cadangkan database, unggahan, dan Berita Acara sebelum mengikuti panduan README.md di dalam paket. Pemasang tidak memigrasi database. Aktivasi dapat memulai ulang layanan SIAP yang dipilih. Penyimpanan revisi oleh pengguna memperbarui isian terkait.
+
+<details>
+<summary>Arsip V9 dan versi sebelumnya</summary>
+
 # SIAP Terpadu V9
 
 **[Unduh SIAP_Terpadu_V9.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V9.tar.gz)**
@@ -141,5 +175,7 @@ Pemasangan tidak mengganti database, mereset sandi, atau menghapus isian sekolah
 
 - **Reset sandi** memperbarui sandi dan mengakhiri sesi aktif akun terpilih. Jawaban, penilaian dan bukti tetap utuh.
 - **Penggantian asesor** memerlukan konfirmasi terpisah untuk mengarsipkan pekerjaan individu asesor lama. Isian sekolah dan pekerjaan asesor pasangannya tetap utuh. Sistem memblokir penggantian jika sudah ada draf atau nilai kelompok, finalisasi, keputusan, atau data integrasi bersama.
+
+</details>
 
 </details>
