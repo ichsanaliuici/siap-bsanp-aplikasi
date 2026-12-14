@@ -11,9 +11,19 @@ Pembaruan kumulatif untuk instalasi V8 dan V9 yang dikenali pemasang.
 - Penulisan provinsi diseragamkan. Sekolah dapat memilih provinsi sesuai ketentuan profil.
 - PDF Berita Acara dapat diunduh tanpa menyimpan draf.
 
+## Penomoran Berita Acara
+
+**Nomor Berita Acara otomatis** · Contoh `001/BA-VIS/BSANP/XII/2026`.
+
+- Isi tanggal mulai visitasi. Simpan draf atau klik Unduh PDF untuk menerbitkan nomor. Unduhan hanya mencatat nomor tanpa menyimpan isian draf. Draf tanpa tanggal mulai belum mendapat nomor.
+- Sekolah dan kedua asesor pada penugasan yang sama memakai satu nomor. Nomor lama yang tersimpan tetap berlaku. Setelah nomor otomatis terbit, bulan dan tahun mulai harus tetap sama.
+- Urutan dimulai dari 001 tiap tahun per folder BA dan mengikuti tanggal mulai visitasi. Sistem memperhitungkan nomor lama dengan format yang sama. Nomor manual yang belum pernah disimpan tidak dapat dideteksi.
+- Cadangkan seluruh folder BA termasuk nomor-v10.json. Saat pindah server, pindahkan folder BA secara utuh sebelum penerbitan berikutnya. Server dengan penyimpanan terpisah memiliki urutan masing-masing. Jangan menjalankan penerbitan pada dua salinan berbeda.
+- V10 awal dapat diperbarui langsung setelah simulasi berhasil. Muat ulang halaman dengan Ctrl+F5 setelah pembaruan.
+
 ## Pemeriksaan sebelum pemasangan
 
-SHA-256 arsip `cc26692192fc91b0f59e3bef66ac7d1e830b9d77495cad36d130d83e69d892c9`
+SHA-256 arsip `d2d55b2c1789b88c90ab020c426ab5571cdcb9ff81be99ac5256b8f9e56b12de`
 
 Jalankan dari folder unduhan di server Linux. Sesuaikan direktori aplikasi dan nama layanan dengan server tujuan.
 
