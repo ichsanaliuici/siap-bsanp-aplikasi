@@ -2,7 +2,27 @@
 
 **[Unduh SIAP_Terpadu_V9.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V9.tar.gz)**
 
-Gunakan satu paket ini untuk memperbarui SIAP V8 sampai V8.4 yang kompatibel pada Linux dengan systemd. Jalankan simulasi terlebih dahulu. Panduan lengkap tersedia dalam README.md di dalam paket.
+## Pembaruan 9.1 dalam V9
+
+Nama arsip tetap SIAP_Terpadu_V9.tar.gz. Ekstrak di folder baru. V9 awal dikenali sebagai V9 awal. Pembaruan ini tidak memerlukan perubahan skema.
+
+### Revisi Penilaian Mandiri
+
+1. Pusat atau BAN-P membuka Monitoring → Satuan Pendidikan → Lihat → Buka Revisi. Periksa nama dan NPSN. Pilih satu atau beberapa butir terkirim, atau semua yang belum dibuka. Masukkan alasan dan batas waktu 1–72 jam. Konfirmasikan. Izin aktif dapat ditutup lebih awal.
+2. Sekolah memuat ulang setelah menyimpan pekerjaan lain. Buka Revisi Mandiri di menu Pelaporan. Ubah skor dan alasan, atau tambahkan tautan HTTPS dan dokumen hingga 5 MB. Bukti lama dipertahankan. Tekan Simpan dan Kirim Ulang untuk setiap butir. Formulir tidak menyimpan otomatis. Setiap butir yang dikirim ulang langsung terkunci.
+3. Asesor memuat ulang atau masuk kembali. Buka Revisi Mandiri untuk meninjau riwayat sebelum dan sesudah. Pemberitahuan tampil pada saat masuk, tanpa notifikasi eksternal. Penilaian asesor dan hasil kelompok tidak dihitung ulang otomatis.
+
+BAN-P hanya untuk sekolah sasaran di wilayahnya sebelum finalisasi. Setelah finalisasi hanya pusat dapat memberi izin baru dengan konfirmasi tambahan. Setelah penetapan peringkat, izin tidak dapat dipakai. Izin sebelum finalisasi berhenti saat finalisasi. Data awal tetap terlihat selama revisi. Izin berakhir sesuai waktu server.
+
+Pemasangan tidak menulis database. Saat fitur digunakan, pemberian atau penutupan izin dan pengiriman ulang menyimpan riwayat dalam data butir dan log kegiatan yang sudah ada. Pengiriman ulang mengubah jawaban sekolah untuk butir tersebut dan menyimpan salinan skor, alasan dan daftar bukti sebelumnya. Berkas baru memakai penyimpanan bukti lama. Status pengiriman sekolah tetap. Jangan menguji transaksi pada data produksi.
+
+
+
+[Arsip V9 sebelum pembaruan 9.1](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/blob/e13e81279db219c4d3104ef9c4fa26866637b9d6/SIAP_Terpadu_V9.tar.gz)
+
+## Fitur paket
+
+Gunakan satu paket ini untuk memperbarui SIAP V8 sampai V8.4 atau V9 awal yang kompatibel pada Linux dengan systemd. Jalankan simulasi terlebih dahulu. Panduan lengkap tersedia dalam README.md di dalam paket.
 
 | Versi | Pembaruan |
 | --- | --- |
@@ -11,10 +31,11 @@ Gunakan satu paket ini untuk memperbarui SIAP V8 sampai V8.4 yang kompatibel pad
 | V8.3 | Peta sebaran nasional dan provinsi |
 | V8.4 | Rekap Kontrol Sasaran Uji Coba dengan judul kolom Bentuk Pendidikan |
 | V9 | Unduh PDF dari pratinjau tanpa menyimpan draf, pemeriksaan penyimpanan Berita Acara dan aktivasi tanpa migrasi |
+| 9.1 dalam V9 | Revisi Penilaian Mandiri per butir dengan izin berbatas waktu dan riwayat perubahan |
 
 **Database dan isian pengguna** — Pemasang V9 tidak membuka atau memigrasi database. Saat aplikasi digunakan, tindakan seperti menyimpan isian dan menetapkan sasaran tetap menulis data. Cadangkan database, unggahan, folder Berita Acara dan kode sebelum pemasangan. Pemasang hanya mencadangkan kode yang diganti.
 
-SHA-256 V9 `53e9f41dd432db24ebb38db459f6a3f8c65b76f80466107c02a61b4cd609d0eb`
+SHA-256 V9 `2440d64e455b177f026c7793aacf9e0898c071822464cdf8bb77969099de9413`
 
 ## Simulasi V9
 
