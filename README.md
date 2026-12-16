@@ -1,4 +1,22 @@
-# SIAP Terpadu V10
+# SIAP Terpadu V11
+
+**[Unduh SIAP_Terpadu_V11.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V11.tar.gz)**
+
+V11 mencakup pembaruan V10 tanpa peta dan menambahkan fitur berikut.
+
+- Monitoring menampilkan progres sekolah, Asesor 1, Asesor 2 dan kelompok secara terpisah. Pengiriman akhir sekolah dicatat tersendiri.
+- Pusat dan pimpinan dapat membuka rekap provinsi dan mengekspor CSV. Wilayah BAN-P mengikuti provinsi pada sasaran uji coba terpilih.
+- Sekolah dan asesor dapat merevisi penilaian uji coba tanpa izin admin sebelum penetapan peringkat. Jika finalisasi terbuka kembali, tim perlu memeriksa hasil kelompok dan melakukan finalisasi ulang.
+- Bukti asesor mendukung Word dan tautan Google Drive. Batas unggahan bukti 20 MB per berkas dan PDF Berita Acara 5 MB.
+- Umpan Balik & Saran memiliki filter bentuk pendidikan dan jenjang. Sidebar memakai logo BSANP yang tersimpan lokal.
+
+**SHA-256 V11** `3f1069933ad24b626b0c27ab0c17c267fda40dc2c7446d27c7763c5800bbcc46`
+
+Cadangkan database, kode, unggahan dan folder Berita Acara. Ekstrak paket ke folder terpisah, periksa SHA256SUMS dan jalankan simulasi sesuai README.md dalam paket. Hentikan jika versi tidak cocok. Pemasang tidak memigrasi database. Aktivasi dapat memulai ulang layanan.
+
+---
+
+## Arsip SIAP Terpadu V10
 
 **[Unduh SIAP_Terpadu_V10.tar.gz](https://github.com/ichsanaliuici/siap-bsanp-aplikasi/raw/main/SIAP_Terpadu_V10.tar.gz)**
 
